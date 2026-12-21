@@ -229,3 +229,9 @@ notes/
 # Editor and assistant settings (local only)
 .vscode/
 .claude/
+
+# Metabase
+metabase/metabase.jar
+metabase/metabase.db*
+metabase/plugins/
+metabase/*.json

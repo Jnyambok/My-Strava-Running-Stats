@@ -48,6 +48,13 @@ Strava export (zip) ──► Python ──► BigQuery ──► dbt ──► 
 - **Tables expire after 60 days**, counted from when the table was *created*: reloading with `WRITE_TRUNCATE` doesn't reset the clock. That's fine, because every pipeline run loads the raw tables first (recreating them if they've expired), the export zip is the source of truth, and the website reads its own `data.json`, so it keeps working even if BigQuery is empty.
 - **10 GiB lifetime storage**, so staging models are views (which use no storage) and only the small final tables are stored.
 
+## Also in Metabase
+
+The same dbt marts power a second dashboard in [Metabase](https://www.metabase.com/), connected straight to BigQuery. The six cards are plain SQL files, so they live in git. Setup and the SQL are in [`metabase/`](metabase).
+
+[![Metabase dashboard, top half](metabase/docs/dashboard-top.png)](metabase)
+[![Metabase dashboard, bottom half](metabase/docs/dashboard-bottom.png)](metabase)
+
 ## The data
 
 What the export actually contains:
